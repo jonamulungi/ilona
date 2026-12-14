@@ -1093,6 +1093,7 @@ body{font-size:15.5px}
 .vm:hover .vl .ico{animation-duration:1.6s}
 @media(max-width:991px){.vmtg{grid-template-columns:1fr}}
 .vm .vlab{display:flex;white-space:nowrap}.vm .vlab .ico{flex:none;width:26px;height:26px}
+.vm.t p.tw{font:500 16px/1.65 Manrope,sans-serif;margin-top:auto;color:var(--dk)}
 
 </style>
 </head>
@@ -1221,6 +1222,16 @@ body{font-size:15.5px}
   </div>
  </section>
 
+ <section class="sec vmt" id="about-vision" style="padding-top:0">
+  <div class="ctn">
+   <div class="center rv" style="margin-bottom:44px"><div class="sub"><svg><use href="#i-heart"/></svg>Who We Want to Be</div><h2>Vision, Mission and Theme</h2></div>
+   <div class="vmtg">
+    <article class="vm v rv"><span class="vlab"><svg class="ico"><use href="#i-sun"/></svg>Our Vision</span><p>To become a leading solution for the unique educational needs of children whose learning has been affected by abuse and trauma.</p></article>
+    <article class="vm m rv"><span class="vlab"><svg class="ico"><use href="#i-heart"/></svg>Our Mission</span><p>To nurture lifelong learners and future leaders through innovative education, emotional healing and personal development, empowering every child to Dream, Believe and Achieve.</p></article>
+    <article class="vm t rv"><span class="vlab"><svg class="ico"><use href="#i-crown"/></svg>Our Theme</span><p class="big">Dream.<br>Believe.<br>Achieve.</p><p class="tw">ILONA Children's Education Centre provides specialised, trauma-informed education and psychosocial support, helping girls affected by abuse and trauma rebuild confidence, rediscover the joy of learning and unlock their full potential through personalised teaching and a nurturing environment.</p></article>
+   </div>
+  </div>
+ </section>
  <section class="sec greys" id="ivHome">
   <div class="ctn">
    <div class="center rv" style="max-width:760px;margin:0 auto"><div class="sub"><svg><use href="#i-heart"/></svg>How We Work</div><h2>Two Connected Areas of Intervention</h2><p>Direct care for girls who need specialised support, and prevention work with the schools, families and communities around every child.</p></div>
@@ -1316,17 +1327,7 @@ body{font-size:15.5px}
   </div>
  </section>
  <section class="darkt sec"><div class="ctn"><div class="counters" id="countersAbout"></div></div></section>
- <section class="sec vmt" id="about-vision">
-  <div class="ctn">
-   <div class="center rv" style="margin-bottom:44px"><div class="sub"><svg><use href="#i-heart"/></svg>Who We Want to Be</div><h2>Vision, Mission and Theme</h2></div>
-   <div class="vmtg">
-    <article class="vm v rv"><span class="vlab"><svg class="ico"><use href="#i-sun"/></svg>Our Vision</span><p>To become a leading solution for the unique educational needs of children whose learning has been affected by abuse and trauma.</p></article>
-    <article class="vm m rv"><span class="vlab"><svg class="ico"><use href="#i-heart"/></svg>Our Mission</span><p>To nurture lifelong learners and future leaders through innovative education, emotional healing and personal development, empowering every child to Dream, Believe and Achieve.</p></article>
-    <article class="vm t rv"><span class="vlab"><svg class="ico"><use href="#i-crown"/></svg>Our Theme</span><p class="big">Dream.<br>Believe.<br>Achieve.</p><ul><li>Every child can learn.</li><li>Every child can heal.</li><li>Every child deserves the opportunity to thrive.</li></ul></article>
-   </div>
-  </div>
- </section>
- <section class="sec greys">
+  <section class="sec greys">
   <div class="ctn">
    <div class="headrow rv"><div><div class="sub"><svg><use href="#i-heart"/></svg>Why We Exist</div><h2>The Need in Uganda</h2></div><p style="max-width:520px;margin:0">These statistics worsened during the COVID-19 lock-down when schools were closed for almost 2 years.</p></div>
    <div class="stats2">
@@ -1967,7 +1968,7 @@ $('#newsF').addEventListener('submit',e=>{e.preventDefault();const m=$('#n-email
 
 /* routing */
 const PAGES=['home','about','approach','programmes','programme','impact','stories','involved','blog','post','donate','contact'];let cur=null,curPost=null,curProg=null;
-const ANCH={'about-who':'about','about-story':'about','about-vision':'about','about-team':'about','about-gov':'about','involved-partner':'involved','involved-where':'involved','donate-areas':'donate','donate-bank':'donate','pledge':'donate','support':'donate'};
+const ANCH={'about-who':'about','about-story':'about','about-vision':'home','about-team':'about','about-gov':'about','involved-partner':'involved','involved-where':'involved','donate-areas':'donate','donate-bank':'donate','pledge':'donate','support':'donate'};
 const route=()=>{let h=location.hash.slice(1)||'home',anc=null;if(ANCH[h]){anc=h==='support'?null:h;h=ANCH[h]}
  if(h.startsWith('programme-')){const sl=h.slice(10);if(sl!==curProg&&renderProg(sl)){curProg=sl;if(cur==='programme'){observe($('.page[data-page="programme"]'));scrollTo(0,0);return}}h=curProg===sl?'programme':'programmes'}else if(h==='programme')h='programmes';
  if(h.startsWith('post-')){const sl=h.slice(5);if(sl!==curPost&&renderPost(sl)){curPost=sl;if(cur==='post'){scrollTo(0,0);return}}h=curPost===sl?'post':'blog'}else if(h==='post')h='blog';if(!PAGES.includes(h))h='home';
