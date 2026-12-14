@@ -1282,19 +1282,6 @@ body{font-size:15.5px}
 
 
 
- <section class="sec explore">
-  <div class="ctn">
-   <div class="center rv" style="max-width:720px;margin:0 auto 40px"><div class="sub"><svg><use href="#i-heart"/></svg>Explore ILONA</div><h2>Find Out More</h2></div>
-   <div class="expg">
-    <a class="exc rv" href="#about"><span class="ei"><svg class="ico"><use href="#i-people"/></svg></span><b>About Us</b><span>Our story, vision, team and governance</span></a>
-    <a class="exc rv" href="#approach"><span class="ei"><svg class="ico"><use href="#i-crown"/></svg></span><b>Our Approach</b><span>The ILONA Kitiibwa Model</span></a>
-    <a class="exc rv" href="#impact"><span class="ei"><svg class="ico"><use href="#i-chart"/></svg></span><b>Our Impact</b><span>Results, milestones and video</span></a>
-    <a class="exc rv" href="#stories"><span class="ei"><svg class="ico"><use href="#i-book"/></svg></span><b>Stories &amp; Blog</b><span>Stories of change and articles</span></a>
-    <a class="exc rv" href="#involved"><span class="ei"><svg class="ico"><use href="#i-hand"/></svg></span><b>Get Involved</b><span>Volunteer, partner, raise awareness</span></a>
-   </div>
-  </div>
- </section>
- <div class="gal" aria-label="Our learning environment"><div class="tr" id="gal"></div></div>
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -1818,7 +1805,6 @@ const ring=v=>`<svg class="ring" viewBox="0 0 150 150"><circle class="t" cx="75"
 $('#whyTrack').innerHTML=WHY.map(w=>`<article class="bcard"><div class="vis"><span class="date">2018<small>UVAC</small></span>${w[2]==='ring'?ring(w[0]):`<div style="display:flex;align-items:center;gap:14px"><div class="people">${people(w[0])}</div><b style="font:700 34px Quicksand;color:var(--or)">${w[0]}%</b></div>`}</div><div class="bd"><div class="meta"><span>${ic('i-user')}Uganda VAC Survey</span><span>${ic('i-tag')}Why We Exist</span></div><h3>${w[0]}% ${w[1]}</h3><a class="rm" href="#about">Read More ${ic('i-arrow','width:20px')}</a></div></article>`).join('');
 $('#pG').innerHTML=people(35.3);$('#pB').innerHTML=people(16.5);
 $('#rings3').innerHTML=WHY.slice(2).map(w=>`<div class="rc rv">${ring(w[0])}<p style="margin:0">${w[1]}</p></div>`).join('');
-$('#gal').innerHTML=Array.from({length:16},(_,i)=>ph('gal'+(i%8+1),'Photo',i%3===1?'cool':'')).join('');
 $('#seats').innerHTML=Array.from({length:9},(_,i)=>`<i style="transition-delay:${i*80}ms">${i+1}</i>`).join('');
 $('#orgB').innerHTML=ORG.map(o=>`<div class="ob"><div class="onode">${o[0]}</div>${o[1].length?`<ul>${o[1].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`).join('');
 /*svc*/void PROG.map((p,i)=>`<article class="sv rv"><div class="im">${ph('svc'+(i+1),'')}<span class="si">${ic(p[4])}</span></div><div class="bd"><h3>${p[2]}</h3><p>${p[3]}</p><a class="rm" href="#contact">Get Involved ${ic('i-arrow','width:20px')}</a></div></article>`).join('');
