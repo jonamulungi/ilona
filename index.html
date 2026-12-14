@@ -1065,6 +1065,34 @@ body{font-size:15.5px}
 .in .di:hover,.in .tg-i:hover{transform:translateY(-4px)}
 .ways .way.in:hover,.fund .fa.in:hover,.flow .fl.in:hover,.kit .k.in:hover{transform:translateY(-5px)}
 @media(max-width:600px){#shero{min-height:740px}.cap.wide h1{font-size:28px;margin-bottom:14px}.cap.wide p{font-size:15px;margin-bottom:24px}.cap .act{gap:10px}.cap .act .sbtn{min-height:50px;padding:0 20px;font-size:15px}.pdet h2{font-size:21px}}
+.nav .dd>a.ddp{color:#fff;text-decoration:none;font:600 15px Manrope,sans-serif;padding:10px 12px;display:inline-flex;align-items:center;gap:4px;transition:color .3s}
+@media(min-width:1200px){.hdr .nav .dd>a.ddp{padding:10px 8px;font-size:14.5px}}
+@media(min-width:1200px) and (max-width:1340px){.hdr .nav .dd>a.ddp{padding:10px 6px;font-size:14px}}
+.nav .dd>a.ddp:hover,.nav .dd>a.ddp[aria-current]{color:#E3C25A}
+.expg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.exc{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-decoration:none;color:var(--tx);font-size:14.5px;transition:transform .4s,border-color .4s,box-shadow .4s}
+.exc:hover{transform:translateY(-6px);border-color:var(--or);box-shadow:0 18px 40px -26px rgba(42,29,78,.5)}
+.exc .ei{width:56px;height:56px;border-radius:50%;background:var(--lav);color:var(--or);display:grid;place-items:center;margin-bottom:10px;transition:background .4s,color .4s}
+.exc:hover .ei{background:var(--or);color:#fff}.exc .ei .ico{width:26px;height:26px}
+.exc b{font:700 19px Quicksand,sans-serif;color:var(--hd)}
+@media(max-width:991px){.expg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.expg{grid-template-columns:repeat(2,minmax(0,1fr))}.exc{padding:18px 16px}.exc b{font-size:16px}}
+/* vision mission theme */
+.vmtg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.vm{border-radius:26px;padding:clamp(30px,3.4vw,46px);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.vm::after{content:"";position:absolute;right:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(255,255,255,.08)}
+.vm .vlab{display:inline-flex;align-items:center;gap:10px;font:700 14px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.vm .vlab .ico{width:26px;height:26px;animation:v2float 4s ease-in-out infinite}
+.vm p{font:600 clamp(21px,2vw,27px)/1.45 Quicksand,sans-serif;margin:0;position:relative;z-index:1}
+.vm.v{background:var(--or);color:#fff}.vm.v .vlab{color:#F3E7B8}
+.vm.m{background:var(--dk);color:#fff}.vm.m .vlab{color:#E3C25A}
+.vm.t{background:var(--gold);color:var(--dk)}.vm.t .vlab{color:var(--dk)}
+.vm.t .big{font:700 clamp(40px,4.4vw,62px)/1.05 Quicksand,sans-serif;margin-bottom:22px}
+.vm.t ul{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:6px;font:600 16px Manrope,sans-serif;position:relative;z-index:1}
+.vm.t li::before{content:"✦ ";color:var(--or)}
+.vm:hover .vl .ico{animation-duration:1.6s}
+@media(max-width:991px){.vmtg{grid-template-columns:1fr}}
+.vm .vlab{display:flex;white-space:nowrap}.vm .vlab .ico{flex:none;width:26px;height:26px}
 
 </style>
 </head>
@@ -1130,15 +1158,15 @@ body{font-size:15.5px}
   <a class="logo" href="#home" aria-label="ILONA Children's Education Centre home"><img src="images/logo-white.svg" alt="ILONA Children's Education Centre"></a>
   <nav class="nav" aria-label="Main">
    <a href="#home" data-nav="home">Home</a>
-   <div class="dd"><button type="button" data-nav="about">About Us <svg class="ico" style="width:16px"><use href="#i-down"/></svg></button>
+   <div class="dd"><a class="ddp" href="#about" data-nav="about">About Us <svg class="ico" style="width:16px"><use href="#i-down"/></svg></a>
     <div class="menu"><a href="#about">Who We Are</a><a href="#about-story">Our Story</a><a href="#about-vision">Vision &amp; Mission</a><a href="#about-team">Our Team</a><a href="#about-gov">Governance</a></div></div>
    <a href="#approach" data-nav="approach">Our Approach</a>
-   <div class="dd"><button type="button" data-nav="programmes">Our Programmes <svg class="ico" style="width:16px"><use href="#i-down"/></svg></button>
+   <div class="dd"><a class="ddp" href="#programmes" data-nav="programmes">Our Programmes <svg class="ico" style="width:16px"><use href="#i-down"/></svg></a>
     <div class="menu wide" id="progMenu"></div></div>
    <a href="#impact" data-nav="impact">Our Impact</a>
-   <div class="dd"><button type="button" data-nav="stories">Stories <svg class="ico" style="width:16px"><use href="#i-down"/></svg></button>
+   <div class="dd"><a class="ddp" href="#stories" data-nav="stories">Stories <svg class="ico" style="width:16px"><use href="#i-down"/></svg></a>
     <div class="menu"><a href="#stories">Stories of Change</a><a href="#blog">Blog</a></div></div>
-   <div class="dd"><button type="button" data-nav="involved">Get Involved <svg class="ico" style="width:16px"><use href="#i-down"/></svg></button>
+   <div class="dd"><a class="ddp" href="#involved" data-nav="involved">Get Involved <svg class="ico" style="width:16px"><use href="#i-down"/></svg></a>
     <div class="menu"><a href="#involved">Ways to Get Involved</a><a href="#involved-partner">Partner With ILONA</a><a href="#involved-where">Where We Work</a><a href="#contact">Contact Us</a></div></div>
    <a class="mob" href="#about" data-mnav="about">About Us</a><a class="mob" href="#programmes" data-mnav="programmes">Programmes</a><a class="mob" href="#stories" data-mnav="stories">Stories</a><a class="mob" href="#blog" data-mnav="blog">Blog</a><a class="mob" href="#involved" data-mnav="involved">Get Involved</a><a class="mob" href="#donate" data-mnav="donate">Support ILONA</a><a class="mob" href="#contact" data-mnav="contact">Contact</a>
   </nav>
@@ -1212,31 +1240,12 @@ body{font-size:15.5px}
   <div class="ctn">
    <div class="headrow rv"><div><div class="sub"><svg><use href="#i-heart"/></svg>Our Impact</div><h2>What We Have Achieved, and What We Aim For Each Year</h2></div><a class="btn wh" href="#impact"><span class="c"><svg class="ico"><use href="#i-chev"/></svg></span>See Our Impact</a></div>
    <div class="dash" data-dash="short"></div>
-   <div class="headrow rv" style="margin-top:90px"><div><div class="sub"><svg><use href="#i-heart"/></svg>Milestones</div><h2>Milestones in the ILONA Journey</h2></div><a class="btn" href="#impact"><span class="c"><svg class="ico"><use href="#i-chev"/></svg></span>Explore More</a></div>
-   <div class="evgrid" id="evHome"></div>
   </div>
  </section>
 
- <section class="sec greys">
-  <div class="ctn">
-   <div class="center rv" style="max-width:720px;margin:0 auto"><div class="sub"><svg><use href="#i-heart"/></svg>Our Approach</div><h2>The ILONA Kitiibwa Model</h2><p><i>Kitiibwa</i> means Glory in Luganda. The model is our integrated approach to restoring dignity, confidence and opportunity to girls whose lives and education have been affected by abuse and trauma.</p></div>
-   <div class="kit" data-kit></div>
-   <div class="center rv" style="margin-top:40px"><a class="btn" href="#approach"><span class="c"><svg class="ico"><use href="#i-chev"/></svg></span>Explore Our Approach</a></div>
-  </div>
- </section>
 
- <section class="vid sec" id="vidHome"></section>
 
- <section class="sec">
-  <div class="ctn"><div class="volw rv" id="volHome"></div></div>
- </section>
 
- <section class="sec" style="padding-top:0">
-  <div class="ctn">
-   <div class="headrow rv"><div><div class="sub"><svg><use href="#i-heart"/></svg>Our Team</div><h2>Counselling Psychologists and Dedicated Educators</h2></div><a class="btn" href="#contact"><span class="c"><svg class="ico"><use href="#i-chev"/></svg></span>Join With Us</a></div>
-   <div class="team" id="teamHome"></div>
-  </div>
- </section>
 
  <section class="sec greys">
   <div class="ctn">
@@ -1261,25 +1270,20 @@ body{font-size:15.5px}
  </section>
 
 
- <section class="sec">
-  <div class="ctn blogw">
-   <div class="rv l">
-    <div class="sub"><svg><use href="#i-heart"/></svg>Why We Exist</div>
-    <h2>Breaking the Cycle of Abuse and Lost Learning</h2>
-    <p>Many children who experience severe abuse develop learning challenges linked to trauma. These challenges often lead to poor academic performance, loss of confidence, school dropout, and continued vulnerability. ILONA exists to break this cycle.</p>
-    <div class="arrows" style="margin-top:22px"><button class="arr" type="button" data-slide="whyTrack" data-dir="-1" aria-label="Previous"><svg class="ico"><use href="#i-left"/></svg></button><button class="arr" type="button" data-slide="whyTrack" data-dir="1" aria-label="Next"><svg class="ico"><use href="#i-arrow"/></svg></button></div>
-   </div>
-   <div class="track why" id="whyTrack"></div>
-  </div>
- </section>
 
- <section class="sec greys">
+
+ <section class="sec explore">
   <div class="ctn">
-   <div class="headrow rv"><div><div class="sub"><svg><use href="#i-heart"/></svg>Latest Blog</div><h2>Read Our Latest Articles</h2></div><a class="btn" href="#blog"><span class="c"><svg class="ico"><use href="#i-chev"/></svg></span>View All Articles</a></div>
-   <div class="bgrid" id="blogHome"></div>
+   <div class="center rv" style="max-width:720px;margin:0 auto 40px"><div class="sub"><svg><use href="#i-heart"/></svg>Explore ILONA</div><h2>Find Out More</h2></div>
+   <div class="expg">
+    <a class="exc rv" href="#about"><span class="ei"><svg class="ico"><use href="#i-people"/></svg></span><b>About Us</b><span>Our story, vision, team and governance</span></a>
+    <a class="exc rv" href="#approach"><span class="ei"><svg class="ico"><use href="#i-crown"/></svg></span><b>Our Approach</b><span>The ILONA Kitiibwa Model</span></a>
+    <a class="exc rv" href="#impact"><span class="ei"><svg class="ico"><use href="#i-chart"/></svg></span><b>Our Impact</b><span>Results, milestones and video</span></a>
+    <a class="exc rv" href="#stories"><span class="ei"><svg class="ico"><use href="#i-book"/></svg></span><b>Stories &amp; Blog</b><span>Stories of change and articles</span></a>
+    <a class="exc rv" href="#involved"><span class="ei"><svg class="ico"><use href="#i-hand"/></svg></span><b>Get Involved</b><span>Volunteer, partner, raise awareness</span></a>
+   </div>
   </div>
  </section>
-
  <div class="gal" aria-label="Our learning environment"><div class="tr" id="gal"></div></div>
 </section>
 
@@ -1313,12 +1317,13 @@ body{font-size:15.5px}
   </div>
  </section>
  <section class="darkt sec"><div class="ctn"><div class="counters" id="countersAbout"></div></div></section>
- <section class="sec" id="about-vision">
-  <div class="ctn tabbox">
-   <div class="rv l"><div class="frame"><div class="ph" data-ph="tabimg" data-cap="Photo: learning at ILONA"></div></div></div>
-   <div class="rv r">
-    <div class="tabbtns" role="tablist" id="tabBtns"></div>
-    <div id="tabPanel" role="tabpanel"></div>
+ <section class="sec vmt" id="about-vision">
+  <div class="ctn">
+   <div class="center rv" style="margin-bottom:44px"><div class="sub"><svg><use href="#i-heart"/></svg>Who We Want to Be</div><h2>Vision, Mission and Theme</h2></div>
+   <div class="vmtg">
+    <article class="vm v rv"><span class="vlab"><svg class="ico"><use href="#i-sun"/></svg>Our Vision</span><p>To become a leading solution for the unique educational needs of children whose learning has been affected by abuse and trauma.</p></article>
+    <article class="vm m rv"><span class="vlab"><svg class="ico"><use href="#i-heart"/></svg>Our Mission</span><p>To nurture lifelong learners and future leaders through innovative education, emotional healing and personal development, empowering every child to Dream, Believe and Achieve.</p></article>
+    <article class="vm t rv"><span class="vlab"><svg class="ico"><use href="#i-crown"/></svg>Our Theme</span><p class="big">Dream.<br>Believe.<br>Achieve.</p><ul><li>Every child can learn.</li><li>Every child can heal.</li><li>Every child deserves the opportunity to thrive.</li></ul></article>
    </div>
   </div>
  </section>
@@ -1413,6 +1418,17 @@ body{font-size:15.5px}
    <div class="rv r"><div class="sub"><svg><use href="#i-heart"/></svg>Family Restoration</div><h2>Recovery Extends Beyond the Classroom</h2><p>Families and communities play an essential role in creating lasting change. Through these, we work to ensure girls return to safe and nurturing environments:</p><ul class="chk" id="fam" style="font-size:16.5px;gap:12px;margin-top:14px"></ul><p style="margin-top:18px">Girls from high-risk family environments are only considered for family reintegration when a safe and suitable home arrangement has been established.</p></div>
   </div>
  </section>
+ <section class="sec">
+  <div class="ctn blogw">
+   <div class="rv l">
+    <div class="sub"><svg><use href="#i-heart"/></svg>Why We Exist</div>
+    <h2>Breaking the Cycle of Abuse and Lost Learning</h2>
+    <p>Many children who experience severe abuse develop learning challenges linked to trauma. These challenges often lead to poor academic performance, loss of confidence, school dropout, and continued vulnerability. ILONA exists to break this cycle.</p>
+    <div class="arrows" style="margin-top:22px"><button class="arr" type="button" data-slide="whyTrack" data-dir="-1" aria-label="Previous"><svg class="ico"><use href="#i-left"/></svg></button><button class="arr" type="button" data-slide="whyTrack" data-dir="1" aria-label="Next"><svg class="ico"><use href="#i-arrow"/></svg></button></div>
+   </div>
+   <div class="track why" id="whyTrack"></div>
+  </div>
+ </section>
  <section class="sec"><div class="ctn"><div class="cta rv"><div><div class="sub"><svg><use href="#i-heart"/></svg>See It in Practice</div><h2>Explore Our Programmes</h2></div><a class="btn wh" href="#programmes"><span class="c"><svg class="ico"><use href="#i-chev"/></svg></span>Our Programmes</a></div></div></section>
 </section>
 
@@ -1446,6 +1462,9 @@ body{font-size:15.5px}
    <div class="center rv" style="max-width:760px;margin:0 auto 46px"><div class="sub"><svg><use href="#i-heart"/></svg>Ways to Get Involved</div><h2>There Is a Place for You in This Work</h2><p>Whether you give time, skills, funding or a voice, you help ILONA protect children, support learning and promote wellbeing.</p></div>
    <div class="ways" id="ways"></div>
   </div>
+ </section>
+ <section class="sec" style="padding-top:0">
+  <div class="ctn"><div class="volw rv" id="volHome"></div></div>
  </section>
  <section class="sec greys" id="involved-where">
   <div class="ctn">
@@ -1781,14 +1800,14 @@ $('#cdonDonate').innerHTML=cdon();$('#provideL').innerHTML=PROVIDE.map(chk).join
 const counters=COUNTERS.map(c=>`<div class="cnt rv">${ic(c[0])}<b><span data-count="${c[1]}">${c[1]}</span>${c[2]}</b><span>${c[3]}</span></div>`).join('');
 $('#countersAbout').innerHTML=counters;
 const ev=(m,k)=>`<article class="ev rv"><div class="im">${ph(k,'')}<span class="date">${m[2]}<br><small style="font-size:13px">${m[1]}</small></span></div><div><h3>${m[3]}</h3><p>${m[4]}</p><div class="venue"><b>Outcome</b>${m[5]}</div><a class="btn" href="#impact"><span class="c">${ic('i-chev')}</span>Read More</a></div></article>`;
-$('#evHome').innerHTML=MILES.slice(0,4).map((m,i)=>ev(m,'ev'+(i+1))).join('');$('#evImpact').innerHTML=MILES.map((m,i)=>ev(m,'ev'+(i+5))).join('');
+$('#evImpact').innerHTML=MILES.map((m,i)=>ev(m,'ev'+(i+5))).join('');
 const vid=k=>`<div class="ph dark" data-ph="${k}" data-cap="Photo: a day at ILONA"></div><div class="ctn"><div class="rv l"><div class="sub"><svg><use href="#i-heart"/></svg>Watch Our Story</div><h2>See ILONA on YouTube</h2><p>Watch our girls learn, heal and grow at ILONA Children's Education Centre in Mukono. Follow our YouTube channel for our latest videos.</p><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><button class="btn" type="button" data-video><span class="c">${ic('i-play')}</span>Watch Video</button><a class="btn ytb" href="${esc(YT.channel)}" target="_blank" rel="noopener"><span class="c">${ic('i-yt')}</span>Our YouTube Channel</a></div></div><div class="play rv r"><i></i><i></i><i></i><button type="button" data-video aria-label="Play video"><svg><use href="#i-play"/></svg></button></div></div>`;
-$('#vidHome').innerHTML=vid('video');$('#vidImpact').innerHTML=vid('video2');
+$('#vidImpact').innerHTML=vid('video2');
 $('#volHome').innerHTML=`<div class="row2"><div class="frame">${ph('volunteer','Photo: volunteers with ILONA')}</div><div><div class="sub"><svg><use href="#i-heart"/></svg>Join Us</div><h2>Help a Girl Learn and Thrive</h2><p>Your support helps provide educational materials, teacher support, counselling services, family interventions, and research and programme development.</p><div class="acc" id="accVol"></div><div style="margin-top:24px"><a class="btn" href="#involved"><span class="c">${ic('i-chev')}</span>Get Involved</a></div></div></div>`;
 const acc=(el,items)=>{el.innerHTML=items.map((a,i)=>`<div class="it${i?'':' open'}"><button type="button" aria-expanded="${!i}">${a[0]}${ic('i-arrow')}</button><div class="pn"><div><p>${a[1]}</p></div></div></div>`).join('');el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.parentElement,o=!it.classList.contains('open');$$('.it',el).forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});if(o){it.classList.add('open');b.setAttribute('aria-expanded','true')}})};
 acc($('#accVol'),GIVE.slice(1));
 const team=TEAM.map(t=>`<div class="tm rv"><div class="im">${ph(t[0],'')}</div><div class="bd"><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join('');
-$('#teamHome').innerHTML=team;$('#teamAbout').innerHTML=team;
+$('#teamAbout').innerHTML=team;
 const tcard=(s,i)=>`<div class="tcard"><div class="suns">${ic('i-sun').repeat(5)}</div><p>${s[3]}</p><div class="who"><span class="av" style="background:${s[0]}">${ic('i-heart','width:20px')}</span><div><h4>${s[1]}</h4><small>${s[2]}</small></div><span class="q"><svg><use href="#quote"/></svg></span></div><button type="button" data-story="${i}">Read Full Story ${ic('i-arrow','width:18px')}</button></div>`;
 $('#storyTrack').innerHTML=STORIES.map(tcard).join('');
 const SCN={all:'All Stories',learning:'Learning Recovery',transitions:'Educational Transitions',family:'Family Support',community:'Community Engagement'};
@@ -1805,7 +1824,7 @@ $('#seats').innerHTML=Array.from({length:9},(_,i)=>`<i style="transition-delay:$
 $('#orgB').innerHTML=ORG.map(o=>`<div class="ob"><div class="onode">${o[0]}</div>${o[1].length?`<ul>${o[1].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`).join('');
 /*svc*/void PROG.map((p,i)=>`<article class="sv rv"><div class="im">${ph('svc'+(i+1),'')}<span class="si">${ic(p[4])}</span></div><div class="bd"><h3>${p[2]}</h3><p>${p[3]}</p><a class="rm" href="#contact">Get Involved ${ic('i-arrow','width:20px')}</a></div></article>`).join('');
 $('#steps').innerHTML=[['i-home','Arrive','Girls join a safe, nurturing home-setting environment.'],['i-book','Learn and Heal','Specialised education for up to three years, with counselling and psychosocial support.'],['i-arrow','Transition','Back into mainstream schools or vocational pathways best suited to their talents and goals.']].map(s=>`<div class="stp rv"><div class="n">${ic(s[0])}</div><h3>${s[1]}</h3><p style="margin:0">${s[2]}</p></div>`).join('');
-const tb=$('#tabBtns'),tp=$('#tabPanel');
+const tb=$('#tabBtns')||document.createElement('div'),tp=$('#tabPanel')||document.createElement('div');
 tb.innerHTML=TABS.map((t,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-t="${i}">${t[0]}</button>`).join('');
 const showTab=i=>{$$('button',tb).forEach(b=>b.setAttribute('aria-selected',b.dataset.t==i));const t=TABS[i];tp.innerHTML=`<div class="tabp"><h3>${t[0]}</h3><q>${t[1]}</q></div>`};
 tb.addEventListener('click',e=>{const b=e.target.closest('[data-t]');b&&showTab(b.dataset.t)});showTab(0);
@@ -1818,7 +1837,7 @@ const dparts=d=>{const p=d.split(' ');return [p[0],p[1]]};
 const bpost=b=>{const [dd,mm]=dparts(b.date);return `<article class="bpost rv"><div class="im">${ph(b.img,'')}<span class="date">${dd}<small>${mm}</small></span></div><div class="bd"><div class="meta"><span>${ic('i-user')}${esc(b.author||'ILONA Team')}</span><span>${ic('i-tag')}${esc(b.cat)}</span></div><h3><a href="#post-${b.slug}">${esc(b.title)}</a></h3><p>${esc(b.excerpt)}</p><a class="rm" href="#post-${b.slug}">Read More ${ic('i-arrow','width:20px')}</a></div></article>`};
 const recentHTML=n=>BLOG.slice(0,n).map(b=>`<div class="rp">${ph(b.img,'')}<div><small>${ic('i-cal')}${b.date}</small><a href="#post-${b.slug}">${esc(b.title)}</a></div></div>`).join('');
 $('#recent').innerHTML=recentHTML(2);
-$('#blogHome').innerHTML=BLOG.slice(0,3).map(bpost).join('');$('#blogStories').innerHTML=BLOG.slice(0,3).map(bpost).join('');
+$('#blogStories').innerHTML=BLOG.slice(0,3).map(bpost).join('');
 const CATS=['All',...new Set(BLOG.map(b=>b.cat))];
 const showCat=c=>{$('#blogList').innerHTML=BLOG.filter(b=>c==='All'||b.cat===c).map(bpost).join('');$$('#blogCats button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));applyPhotos($('#blogList'));$$('#blogList .rv').forEach(e=>e.classList.add('in'))};
 $('#blogCats').innerHTML=CATS.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
