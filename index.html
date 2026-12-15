@@ -1109,6 +1109,13 @@ body{font-size:15.5px}
 @media(max-width:600px){.tf{width:58px;height:58px;margin-left:-18px;border-width:3px}.tteaser:hover .tf{margin-left:-18px}}
 @media(prefers-reduced-motion:reduce){.tf{animation:none}}
 @media(max-width:600px){.tf{width:50px;height:50px;margin-left:-16px}.tteaser:hover .tf{margin-left:-16px}}
+/* team faces: two balanced rows (top row gets the extra face when the count is odd) */
+.tt-faces{flex-direction:column;align-items:center;padding:6px 0}
+.tfr{display:flex;justify-content:center}.tfr+.tfr{margin-top:-12px}
+.tf{margin-left:-18px}.tfr .tf:first-child{margin-left:0}
+.tteaser:hover .tf{margin-left:-4px}.tteaser:hover .tfr .tf:first-child{margin-left:0}
+@media(max-width:1199px){.tf{margin-left:-18px}}
+@media(max-width:600px){.tf{width:56px;height:56px;margin-left:-12px}.tteaser:hover .tf{margin-left:-12px}.tfr+.tfr{margin-top:-8px}}
 
 </style>
 </head>
@@ -1879,7 +1886,7 @@ const FBX=[['i-mega','Prevent','Awareness sessions in schools, churches and comm
 /* ===== v2 renderers ===== */
 const fmt=n=>Number(n).toLocaleString('en-GB');
 const cnum=n=>`<b data-count="${n}" data-fmt="1">${fmt(n)}</b>`;
-$('#teamFaces').innerHTML=TEAM.map((t,i)=>`<span class="tf" style="--i:${i}" title="${t[1]}, ${t[2]}">${ph(t[0],'')}</span>`).join('');
+{const h=Math.ceil(TEAM.length/2),f=(t,i)=>`<span class="tf" style="--i:${i}" title="${t[1]}, ${t[2]}">${ph(t[0],'')}</span>`;$('#teamFaces').innerHTML=[TEAM.slice(0,h),TEAM.slice(h)].map((r,k)=>`<div class="tfr">${r.map((t,i)=>f(t,i+k*h)).join('')}</div>`).join('')}
 $('#progMenu').innerHTML='<a href="#programmes">All Programmes</a>'+PRG.map(p=>`<a href="#programme-${p.slug}"><small>${p.n} · ${p.area}</small>${p.title}</a>`).join('');
 const AREA=['Community','Centre','Cross-cutting'];
 const pcard=p=>`<article class="pc rv"><a class="im" href="#programme-${p.slug}" tabindex="-1" aria-hidden="true">${ph(p.img,'')}<span class="pa${p.c===1?' c':''}">${AREA[p.c]}</span><span class="pn">${p.n}</span></a><div class="bd"><h3><a href="#programme-${p.slug}">${p.title}</a></h3><p>${p.short}</p><a class="rm" href="#programme-${p.slug}">Learn more ${ic('i-arrow')}<span class="vh"> about ${p.title}</span></a></div></article>`;
