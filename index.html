@@ -1119,6 +1119,42 @@ body{font-size:15.5px}
 /* team grid: centre a lone last card */
 @media(min-width:992px){.team{grid-template-columns:repeat(8,minmax(0,1fr))}.team>.tm{grid-column:span 2}.team>.tm:last-child:nth-child(4n+1){grid-column:4/6}}
 @media(max-width:991px){.team{grid-template-columns:repeat(4,minmax(0,1fr))}.team>.tm{grid-column:span 2}.team>.tm:last-child:nth-child(odd){grid-column:2/4}}
+/* gallery */
+.gx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.gx-head p{margin:0 0 18px;font-size:1.08rem;max-width:440px}
+.gx-head>div:last-child{justify-self:end}
+button.btn{border:0;cursor:pointer;font:inherit}
+.gx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,17vw,250px);gap:14px}
+.gx-t{font:inherit;position:relative;display:block;padding:0;border:0;margin:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:#2A1D4E;transition-delay:calc(var(--i)*70ms)}
+.gx-t.gx-big{grid-column:span 2;grid-row:span 2}
+.gx-t.gx-wide{grid-column:span 2}
+.gx-t .ph{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gx-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(42,29,78,.82));opacity:.0;transition:opacity .45s}
+.gx-t:hover .ph,.gx-t:focus-visible .ph{transform:scale(1.07)}
+.gx-t:hover::after,.gx-t:focus-visible::after{opacity:1}
+.gx-t:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gx-cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff;font-weight:600;font-size:.98rem;text-align:left;transform:translateY(12px);opacity:0;transition:.45s}
+.gx-t:hover .gx-cap,.gx-t:focus-visible .gx-cap{transform:none;opacity:1}
+.gx-more{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(74,42,140,.72);color:#fff;font-weight:600;letter-spacing:.02em;transition:background .4s}
+.gx-more b{font-size:clamp(2rem,3.4vw,2.8rem);line-height:1;color:#E3C25A}
+.gx-t:hover .gx-more{background:rgba(74,42,140,.55)}
+.gx-t:has(.gx-more) .gx-cap{display:none}
+@media(max-width:991px){.gx-head{grid-template-columns:1fr}.gx-head>div:last-child{justify-self:start}.gx-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,38vw,240px);gap:10px}.gx-t{border-radius:16px}.gx-cap{opacity:1;transform:none;font-size:.85rem;left:12px;bottom:10px}.gx-t::after{opacity:1}}
+/* lightbox */
+.lbx{position:fixed;inset:0;z-index:9999;background:rgba(20,12,40,.94);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+.lbx[hidden]{display:none!important}
+.lbx.on{opacity:1}
+.lbx figure{margin:0;max-width:min(1400px,90vw);display:flex;flex-direction:column;align-items:center}
+.lbx img{max-width:100%;max-height:80vh;border-radius:14px;box-shadow:0 30px 80px -30px #000;opacity:0;transform:scale(.97);transition:opacity .35s,transform .35s}
+.lbx img.in{opacity:1;transform:none}
+.lbx figcaption{display:flex;gap:18px;justify-content:space-between;width:100%;color:#fff;margin-top:14px;font-size:1rem}
+.lbx-k{color:#E3C25A;font-weight:600;white-space:nowrap}
+.lbx button{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;border-radius:50%;width:54px;height:54px;font-size:34px;line-height:1;display:grid;place-items:center;transition:background .3s}
+.lbx button:hover{background:var(--gold);color:#2A1D4E}
+.lbx-x{top:18px;right:18px}
+.lbx-p{left:18px;top:50%;transform:translateY(-50%)}
+.lbx-f{right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){.lbx figure{max-width:94vw}.lbx-n{top:auto!important;bottom:22px;transform:none!important;width:48px;height:48px}.lbx-p{left:22px}.lbx-f{right:22px}.lbx figcaption{font-size:.9rem;padding:0 4px}}
 
 </style>
 </head>
@@ -1185,7 +1221,7 @@ body{font-size:15.5px}
   <nav class="nav" aria-label="Main">
    <a href="#home" data-nav="home">Home</a>
    <div class="dd"><a class="ddp" href="#about" data-nav="about">About Us <svg class="ico" style="width:16px"><use href="#i-down"/></svg></a>
-    <div class="menu"><a href="#about">Who We Are</a><a href="#about-story">Our Story</a><a href="#about-vision">Vision &amp; Mission</a><a href="#about-team">Our Team</a><a href="#about-gov">Governance</a></div></div>
+    <div class="menu"><a href="#about">Who We Are</a><a href="#about-story">Our Story</a><a href="#about-vision">Vision &amp; Mission</a><a href="#about-team">Our Team</a><a href="#gallery">Gallery</a><a href="#about-gov">Governance</a></div></div>
    <a href="#approach" data-nav="approach">Our Approach</a>
    <div class="dd"><a class="ddp" href="#programmes" data-nav="programmes">Our Programmes <svg class="ico" style="width:16px"><use href="#i-down"/></svg></a>
     <div class="menu wide" id="progMenu"></div></div>
@@ -1194,7 +1230,7 @@ body{font-size:15.5px}
     <div class="menu"><a href="#blog">Blogs</a><a href="#stories">Stories of Change</a></div></div>
    <div class="dd"><a class="ddp" href="#involved" data-nav="involved">Get Involved <svg class="ico" style="width:16px"><use href="#i-down"/></svg></a>
     <div class="menu"><a href="#involved">Ways to Get Involved</a><a href="#involved-partner">Partner With ILONA</a><a href="#involved-where">Where We Work</a><a href="#contact">Contact Us</a></div></div>
-   <a class="mob" href="#about" data-mnav="about">About Us</a><a class="mob" href="#programmes" data-mnav="programmes">Programmes</a><a class="mob" href="#blog" data-mnav="blog">Blogs</a><a class="mob" href="#stories" data-mnav="stories">Stories</a><a class="mob" href="#involved" data-mnav="involved">Get Involved</a><a class="mob" href="#donate" data-mnav="donate">Support ILONA</a><a class="mob" href="#contact" data-mnav="contact">Contact</a>
+   <a class="mob" href="#about" data-mnav="about">About Us</a><a class="mob" href="#programmes" data-mnav="programmes">Programmes</a><a class="mob" href="#blog" data-mnav="blog">Blogs</a><a class="mob" href="#stories" data-mnav="stories">Stories</a><a class="mob" href="#involved" data-mnav="involved">Get Involved</a><a class="mob" href="#donate" data-mnav="donate">Support ILONA</a><a class="mob" href="#gallery" data-mnav="gallery">Gallery</a><a class="mob" href="#contact" data-mnav="contact">Contact</a>
   </nav>
   <div class="tools"><a class="btn don" href="#donate">Support ILONA</a></div>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
@@ -1255,6 +1291,15 @@ body{font-size:15.5px}
     <article class="vm m rv"><span class="vlab"><svg class="ico"><use href="#i-heart"/></svg>Our Mission</span><p>To nurture lifelong learners and future leaders through innovative education, emotional healing and personal development, empowering every child to Dream, Believe and Achieve.</p></article>
     <article class="vm t rv"><span class="vlab"><svg class="ico"><use href="#i-crown"/></svg>Our Theme</span><p class="big">Dream.<br>Believe.<br>Achieve.</p><p class="tw">ILONA Children's Education Centre provides specialised, trauma-informed education and psychosocial support, helping girls affected by abuse and trauma rebuild confidence, rediscover the joy of learning and unlock their full potential through personalised teaching and a nurturing environment.</p></article>
    </div>
+  </div>
+ </section>
+ <section class="sec gx" id="gallery">
+  <div class="ctn">
+   <div class="gx-head">
+    <div class="rv"><div class="sub"><svg><use href="#i-heart"/></svg>Life at ILONA</div><h2>Our Gallery</h2></div>
+    <div class="rv r"><p>Moments from our classrooms, garden and learning sessions in Mukono.</p><button class="btn gx-all" type="button" data-gi="0"><span class="c"><svg class="ico"><use href="#i-chev"/></svg></span>View All Photos</button></div>
+   </div>
+   <div class="gx-grid"><button class="gx-t rv gx-big" type="button" data-gi="0" style="--i:0" aria-label="Open photo: A phonics lesson in class"><div class="ph" data-ph="pg01"></div><span class="gx-cap">A phonics lesson in class</span></button><button class="gx-t rv gx-wide" type="button" data-gi="8" style="--i:1" aria-label="Open photo: Lunch together in the garden"><div class="ph" data-ph="pg09"></div><span class="gx-cap">Lunch together in the garden</span></button><button class="gx-t rv" type="button" data-gi="15" style="--i:2" aria-label="Open photo: Exploring the world with a globe"><div class="ph" data-ph="pg16"></div><span class="gx-cap">Exploring the world with a globe</span></button><button class="gx-t rv" type="button" data-gi="5" style="--i:3" aria-label="Open photo: Building words with letter cards"><div class="ph" data-ph="pg06"></div><span class="gx-cap">Building words with letter cards</span></button><button class="gx-t rv" type="button" data-gi="3" style="--i:4" aria-label="Open photo: Reading the Bible together"><div class="ph" data-ph="pg04"></div><span class="gx-cap">Reading the Bible together</span></button><button class="gx-t rv" type="button" data-gi="10" style="--i:5" aria-label="Open photo: Number play with a teacher"><div class="ph" data-ph="pg11"></div><span class="gx-cap">Number play with a teacher</span></button><button class="gx-t rv" type="button" data-gi="14" style="--i:6" aria-label="Open photo: One-to-one support at the table"><div class="ph" data-ph="pg15"></div><span class="gx-cap">One-to-one support at the table</span></button><button class="gx-t rv" type="button" data-gi="1" style="--i:7" aria-label="Open photo: Maths practice in our workbooks"><div class="ph" data-ph="pg02"></div><span class="gx-cap">Maths practice in our workbooks</span><span class="gx-more"><b>+8</b>more photos</span></button></div>
   </div>
  </section>
  <section class="sec greys" id="ivHome">
@@ -1689,7 +1734,7 @@ body{font-size:15.5px}
 {
 /* ===== SETTINGS: add your photos and YouTube here =====
    Put photo files in an "images" folder next to this page and write the file name, e.g. hero:'images/hero.jpg' */
-const PHOTOS={'about':'images/about.jpg','about2':'images/about2.jpg','aboutSmall':'images/aboutSmall.jpg','aboutSmall2':'images/aboutSmall2.jpg','blog1':'images/blog1.jpg','blog2':'images/blog2.jpg','blog3':'images/blog3.jpg','blog4':'images/blog4.jpg','blog5':'images/blog5.jpg','blog6':'images/blog6.jpg','blog7':'images/blog7.jpg','bn-about':'images/bn-about.jpg','bn-approach':'images/bn-approach.jpg','bn-blog':'images/bn-blog.jpg','bn-contact':'images/bn-contact.jpg','bn-donate':'images/bn-donate.jpg','bn-impact':'images/bn-impact.jpg','bn-involved':'images/bn-involved.jpg','bn-post':'images/bn-post.jpg','bn-programmes':'images/bn-programmes.jpg','bn-stories':'images/bn-stories.jpg','circle':'images/circle.jpg','donate':'images/donate.jpg','donate2':'images/donate2.jpg','ev1':'images/ev1.jpg','ev10':'images/ev10.jpg','ev2':'images/ev2.jpg','ev3':'images/ev3.jpg','ev4':'images/ev4.jpg','ev5':'images/ev5.jpg','ev6':'images/ev6.jpg','ev7':'images/ev7.jpg','ev8':'images/ev8.jpg','ev9':'images/ev9.jpg','funfact':'images/funfact.jpg','gal1':'images/gal1.jpg','gal2':'images/gal2.jpg','gal3':'images/gal3.jpg','gal4':'images/gal4.jpg','gal5':'images/gal5.jpg','gal6':'images/gal6.jpg','gal7':'images/gal7.jpg','gal8':'images/gal8.jpg','hero-community':'images/hero-community.jpg','hero-outreach':'images/hero-outreach.jpg','hero1':'images/hero1.jpg','hero2':'images/hero2.jpg','hero3':'images/hero3.jpg','kitiibwa':'images/kitiibwa.jpg','p-community':'images/p-community.jpg','p-family':'images/p-family.jpg','p-outreach':'images/p-outreach.jpg','p-research':'images/p-research.jpg','p-teacher':'images/p-teacher.jpg','pill':'images/pill.jpg','pill2':'images/pill2.jpg','prog1':'images/prog1.jpg','prog2':'images/prog2.jpg','prog3':'images/prog3.jpg','prog4':'images/prog4.jpg','prog5':'images/prog5.jpg','prog6':'images/prog6.jpg','real-blocks':'images/real-blocks.jpg','real-session':'images/real-session.jpg','real-sewing':'images/real-sewing.jpg','svc1':'images/svc1.jpg','svc2':'images/svc2.jpg','svc3':'images/svc3.jpg','svc4':'images/svc4.jpg','svc5':'images/svc5.jpg','svc6':'images/svc6.jpg','tabimg':'images/tabimg.jpg','team1':'images/team1.jpg','team10':'images/team10.jpg','team11':'images/team11.jpg','team12':'images/team12.jpg','team13':'images/team13.jpg','team2':'images/team2.jpg','team3':'images/team3.jpg','team4':'images/team4.jpg','team5':'images/team5.jpg','team6':'images/team6.jpg','team7':'images/team7.jpg','team8':'images/team8.jpg','team9':'images/team9.jpg','video':'images/video.jpg','video2':'images/video2.jpg','volunteer':'images/volunteer.jpg'};
+const PHOTOS={'about':'images/about.jpg','about2':'images/about2.jpg','aboutSmall':'images/aboutSmall.jpg','aboutSmall2':'images/aboutSmall2.jpg','blog1':'images/blog1.jpg','blog2':'images/blog2.jpg','blog3':'images/blog3.jpg','blog4':'images/blog4.jpg','blog5':'images/blog5.jpg','blog6':'images/blog6.jpg','blog7':'images/blog7.jpg','bn-about':'images/bn-about.jpg','bn-approach':'images/bn-approach.jpg','bn-blog':'images/bn-blog.jpg','bn-contact':'images/bn-contact.jpg','bn-donate':'images/bn-donate.jpg','bn-impact':'images/bn-impact.jpg','bn-involved':'images/bn-involved.jpg','bn-post':'images/bn-post.jpg','bn-programmes':'images/bn-programmes.jpg','bn-stories':'images/bn-stories.jpg','circle':'images/circle.jpg','donate':'images/donate.jpg','donate2':'images/donate2.jpg','ev1':'images/ev1.jpg','ev10':'images/ev10.jpg','ev2':'images/ev2.jpg','ev3':'images/ev3.jpg','ev4':'images/ev4.jpg','ev5':'images/ev5.jpg','ev6':'images/ev6.jpg','ev7':'images/ev7.jpg','ev8':'images/ev8.jpg','ev9':'images/ev9.jpg','funfact':'images/funfact.jpg','gal1':'images/gal1.jpg','gal2':'images/gal2.jpg','gal3':'images/gal3.jpg','gal4':'images/gal4.jpg','gal5':'images/gal5.jpg','gal6':'images/gal6.jpg','gal7':'images/gal7.jpg','gal8':'images/gal8.jpg','hero-community':'images/hero-community.jpg','hero-outreach':'images/hero-outreach.jpg','hero1':'images/hero1.jpg','hero2':'images/hero2.jpg','hero3':'images/hero3.jpg','kitiibwa':'images/kitiibwa.jpg','p-community':'images/p-community.jpg','p-family':'images/p-family.jpg','p-outreach':'images/p-outreach.jpg','p-research':'images/p-research.jpg','p-teacher':'images/p-teacher.jpg','pg01':'images/pg01.jpg','pg02':'images/pg02.jpg','pg03':'images/pg03.jpg','pg04':'images/pg04.jpg','pg05':'images/pg05.jpg','pg06':'images/pg06.jpg','pg07':'images/pg07.jpg','pg08':'images/pg08.jpg','pg09':'images/pg09.jpg','pg10':'images/pg10.jpg','pg11':'images/pg11.jpg','pg12':'images/pg12.jpg','pg13':'images/pg13.jpg','pg14':'images/pg14.jpg','pg15':'images/pg15.jpg','pg16':'images/pg16.jpg','pgf01':'images/pgf01.jpg','pgf02':'images/pgf02.jpg','pgf03':'images/pgf03.jpg','pgf04':'images/pgf04.jpg','pgf05':'images/pgf05.jpg','pgf06':'images/pgf06.jpg','pgf07':'images/pgf07.jpg','pgf08':'images/pgf08.jpg','pgf09':'images/pgf09.jpg','pgf10':'images/pgf10.jpg','pgf11':'images/pgf11.jpg','pgf12':'images/pgf12.jpg','pgf13':'images/pgf13.jpg','pgf14':'images/pgf14.jpg','pgf15':'images/pgf15.jpg','pgf16':'images/pgf16.jpg','pill':'images/pill.jpg','pill2':'images/pill2.jpg','prog1':'images/prog1.jpg','prog2':'images/prog2.jpg','prog3':'images/prog3.jpg','prog4':'images/prog4.jpg','prog5':'images/prog5.jpg','prog6':'images/prog6.jpg','real-blocks':'images/real-blocks.jpg','real-session':'images/real-session.jpg','real-sewing':'images/real-sewing.jpg','svc1':'images/svc1.jpg','svc2':'images/svc2.jpg','svc3':'images/svc3.jpg','svc4':'images/svc4.jpg','svc5':'images/svc5.jpg','svc6':'images/svc6.jpg','tabimg':'images/tabimg.jpg','team1':'images/team1.jpg','team10':'images/team10.jpg','team11':'images/team11.jpg','team12':'images/team12.jpg','team13':'images/team13.jpg','team2':'images/team2.jpg','team3':'images/team3.jpg','team4':'images/team4.jpg','team5':'images/team5.jpg','team6':'images/team6.jpg','team7':'images/team7.jpg','team8':'images/team8.jpg','team9':'images/team9.jpg','video':'images/video.jpg','video2':'images/video2.jpg','volunteer':'images/volunteer.jpg'};window.PHOTOS=PHOTOS;
 const YT={channel:'https://www.youtube.com/results?search_query=ILONA+Children%27s+Education+Centre',videoId:''};
 const SOCIAL=[['i-fb','Facebook','#'],['i-x','X','#'],['i-in','LinkedIn','#'],['i-yt','YouTube',YT.channel]];
 
@@ -1986,7 +2031,7 @@ $('#newsF').addEventListener('submit',e=>{e.preventDefault();const m=$('#n-email
 
 /* routing */
 const PAGES=['home','about','approach','programmes','programme','impact','stories','involved','blog','post','donate','contact'];let cur=null,curPost=null,curProg=null;
-const ANCH={'about-who':'about','about-story':'about','about-vision':'home','about-team':'about','about-gov':'about','involved-partner':'involved','involved-where':'involved','donate-areas':'donate','donate-bank':'donate','pledge':'donate','support':'donate'};
+const ANCH={'about-who':'about','about-story':'about','about-vision':'home','gallery':'home','about-team':'about','about-gov':'about','involved-partner':'involved','involved-where':'involved','donate-areas':'donate','donate-bank':'donate','pledge':'donate','support':'donate'};
 const route=()=>{let h=location.hash.slice(1)||'home',anc=null;if(ANCH[h]){anc=h==='support'?null:h;h=ANCH[h]}
  if(h.startsWith('programme-')){const sl=h.slice(10);if(sl!==curProg&&renderProg(sl)){curProg=sl;if(cur==='programme'){observe($('.page[data-page="programme"]'));scrollTo(0,0);return}}h=curProg===sl?'programme':'programmes'}else if(h==='programme')h='programmes';
  if(h.startsWith('post-')){const sl=h.slice(5);if(sl!==curPost&&renderPost(sl)){curPost=sl;if(cur==='post'){scrollTo(0,0);return}}h=curPost===sl?'post':'blog'}else if(h==='post')h='blog';if(!PAGES.includes(h))h='home';
@@ -1997,6 +2042,26 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 route();
 const pre=$('#pre');addEventListener('load',()=>setTimeout(()=>pre.classList.add('done'),400));setTimeout(()=>pre.classList.add('done'),2000);
 }
+</script>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Photo gallery" hidden>
+ <button class="lbx-x" type="button" aria-label="Close">&times;</button>
+ <button class="lbx-n lbx-p" type="button" aria-label="Previous photo">&#8249;</button>
+ <figure><img alt=""><figcaption><span class="lbx-c"></span><span class="lbx-k"></span></figcaption></figure>
+ <button class="lbx-n lbx-f" type="button" aria-label="Next photo">&#8250;</button>
+</div>
+<script>
+(()=>{const CAPS=["A phonics lesson in class", "Maths practice in our workbooks", "Together in the garden", "Reading the Bible together", "Learning from our wall charts", "Building words with letter cards", "Presenting to the class", "Working through maths exercises", "Lunch together in the garden", "Counting and number play outdoors", "Number play with a teacher", "Reading aloud as a group", "Learning games on the lawn", "A grammar and science lesson", "One-to-one support at the table", "Exploring the world with a globe"],N=CAPS.length,lb=document.getElementById('lbx'),img=lb.querySelector('img'),cap=lb.querySelector('.lbx-c'),cnt=lb.querySelector('.lbx-k');let i=0,last=null,x0=null;
+const src=n=>window.PHOTOS['pgf'+String(n+1).padStart(2,'0')];
+const show=n=>{i=(n+N)%N;img.classList.remove('in');img.onload=()=>img.classList.add('in');img.src=src(i);img.alt=CAPS[i];cap.textContent=CAPS[i];cnt.textContent=(i+1)+' / '+N;[i+1,i-1].forEach(m=>{const p=new Image();p.src=src((m+N)%N)})};
+const open=n=>{last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>lb.classList.add('on'));show(n);lb.querySelector('.lbx-x').focus()};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{lb.hidden=true;img.removeAttribute('src')},250);last&&last.focus()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-gi]');if(t){e.preventDefault();open(+t.dataset.gi)}});
+lb.querySelector('.lbx-x').onclick=close;lb.querySelector('.lbx-p').onclick=()=>show(i-1);lb.querySelector('.lbx-f').onclick=()=>show(i+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')close()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1)});
+lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)show(i+(d<0?1:-1));x0=null});
+})();
 </script>
 </body>
 </html>
